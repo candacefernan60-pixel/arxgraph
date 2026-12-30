@@ -1,0 +1,82 @@
+import React, { useState, useEffect } from 'react';
+import BlockchainInput from './BlockchainInput';
+import BlockchainGraph from "./ForceDirectedGraph";
+import WalletTracker from "./WalletTracker";
+import WalletList from "./WalletList";
+import { useNavigate } from 'react-router-dom'; 
+import WalletGraph, { dummyGraphData } from './sample1';
+import ForceDirectedTree from './ForceDirectedTree';
+
+import NotificationsAlert from './NotificationsAlert';
+interface Transaction {
+  blockNumber: string;
+  timeStamp: string;
+  hash: string;
+  from: string;
+  value: string;
+}
+
+const MainPage: React.FC = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [wallets, setWallets] = useState<Transaction[]>([]);
+  const navigate = useNavigate();
+  const [selectedWalletId, setSelectedWalletId] = useState<string | null>(null);
+  const handleSubmit = () => {
+    setIsModalOpen(true);
+  };
+
+
+
+  const fetchWallets = async () => {
+    try {
+      const response = await fetch('/BinanceData.json'); ``
+      const data = await response.json();
+      setWallets(data.result); 
+    } catch (error) {
+      console.error('Error fetching wallets:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchWallets();
+  }, []);
+
+  const navigateToGraphPage = (walletId: string) => {
+    setSelectedWalletId(walletId); 
+    navigate(`/graph/${walletId}`); 
+};
+
+const handleNodeClick = (node: any) => {
+  console.log('Clicked node:', node);
+
+};
+
+  return (
+<>
+<div className="container2 px-2 overflow-auto">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+    <BlockchainInput onSubmit={handleSubmit} />
+    <WalletTracker />
+    <NotificationsAlert />
+  </div>
+
+  <div className="mb-4">
+    {selectedWalletId && (
+      <div className="w-full">
+        <BlockchainGraph walletId={selectedWalletId} />
+      </div>
+    )}
+  </div>
+
+  <div className="w-full overflow-x-auto border shadow-md dark:bg-gray-800 dark:border-gray-700">
+    <WalletList wallets={wallets} onWalletSelect={navigateToGraphPage} />
+  </div>
+</div>
+
+
+</>
+
+  );
+};
+
+export default MainPage;

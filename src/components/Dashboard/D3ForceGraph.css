@@ -1,0 +1,47 @@
+/* استایل‌های مربوط به container گراف */
+.img-box {
+  position: relative;
+  width: 100%; /* عرض برابر با عرض والد */
+  height: 500px; /* ارتفاع دلخواه (می‌توانید تغییر دهید) */
+  overflow: visible; /* نمایش کامل گراف */
+  background: none; /* پس‌زمینه شفاف */
+
+}
+
+/* استایل‌های مربوط به گراف */
+.d3-graph-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%; 
+  height: 100%; 
+  z-index: 5; 
+  overflow: visible; 
+  background: none; 
+ 
+}
+/* D3ForceGraph.css */
+.graph-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: none;
+  z-index: -1;
+}
+
+.graph-container svg {
+  width: 100%;
+  height: 100%;
+  transition: all 0.5s ease;
+}
+
+.node {
+  transition: r 0.5s ease, opacity 0.5s ease;
+}
+
+.link {
+  transition: stroke-opacity 0.5s ease;
+}
